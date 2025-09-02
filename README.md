@@ -1,5 +1,7 @@
 # FYP Progress Notes – FT-Transformer for Market Cap Forecasting
 
+I chose this project as my Final Year Project (FYP) because I have always been interested in the **intersection of artificial intelligence and business decision-making**. I wanted to go beyond building models for the sake of accuracy, and instead create something that could, at least to some extent, be **useful for investors, analysts, or managers**. Market capitalization forecasting is a natural fit: it is an economically meaningful target, tied directly to how firms are valued, and it influences real-world decisions such as index rebalancing, investment allocation, and corporate planning. My aim is not only to explore the **technical side of FT-Transformer and data preprocessing**, but also to demonstrate how such work can be translated into a **practical application** that supports decision-making in business and finance.  
+
 This repository is a progress log of my final year project (FYP), where I aim to **forecast next-quarter market capitalization of S&P 500 technology firms** using the **Feature-Tokenizer Transformer (FT-Transformer)**.  
 Rather than just showing final results, I am documenting my **journey, reflections, and evolving thoughts** as the project unfolds.
 
