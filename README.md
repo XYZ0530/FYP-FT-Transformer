@@ -193,6 +193,6 @@ Do not commit API keys, raw licensed datasets, local cache files, or generated p
 - How to evaluate forecasting models while reducing data leakage risk.
 - How to package a trained PyTorch model behind a lightweight Streamlit prototype.
 
-## Resume Summary
+## Summary
 
 Built an FT-Transformer-based market capitalization forecasting system for approximately 325 U.S.-listed technology firms using Sharadar SF1 quarterly fundamentals and Cboe VIX data from 2010 Q1 to 2025 Q1. Engineered 209 financial, market-risk, and lagged features across 14,091 labeled firm-quarter samples, evaluated models with a chronological train/validation/test split, and improved test performance over an XGBoost baseline from 20.11% to 19.17% MAPE and from 0.945 to 0.975 R2. Developed a Streamlit prototype backed by a saved PyTorch model for interactive forecasting demonstration.
