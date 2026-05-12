@@ -1,0 +1,3 @@
+model,mape,r2,notes
+XGBoost baseline,20.11%,0.945,Final held-out test result
+FT-Transformer,19.17%,0.975,Final held-out test result

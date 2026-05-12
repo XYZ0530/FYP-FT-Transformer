@@ -1,0 +1,8 @@
+{
+  "train_csv": "data/private/sf1_326_quarterly_eng_hybrid_demo_CUT_WITH_VIX_LAG_2024_TRAIN.csv",
+  "serve_csv": "data/private/sf1_326_quarterly_eng_hybrid_demo_CUT_WITH_VIX_LAG_2024_SERVE.csv",
+  "ticker_info_csv": "data/private/ticker_info_us_enriched.csv",
+  "model_checkpoint": "models/ftt_plus_best.pt",
+  "app_info": "docs/APP_INFO.md",
+  "nasdaq_api_key_env": "NASDAQ_API_KEY"
+}

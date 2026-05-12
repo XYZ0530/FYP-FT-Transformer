@@ -1,123 +1,198 @@
-# FT-Transformer Market-Cap Forecasting
+# FT-Transformer Market Capitalization Forecasting
 
 ## Project Overview
 
-This project develops a machine learning and deep learning pipeline to forecast next-quarter market capitalization for U.S.-listed technology firms.
+This repository documents my final-year project on forecasting next-quarter market capitalization for U.S.-listed technology firms using quarterly fundamentals, market-risk indicators, and lagged historical features.
 
-The project was completed as my final-year thesis for the Bachelor of Engineering in Artificial Intelligence programme at Xiamen University Malaysia. It explores whether a Feature-Tokenizer Transformer-style model can learn useful patterns from quarterly financial fundamentals, market-risk indicators, and lagged historical features for firm-level market-cap forecasting.
-
-The project includes data preprocessing, feature engineering, baseline modeling, FT-Transformer-style model implementation, model evaluation, and a lightweight Streamlit prototype.
+The project compares a deep learning tabular model based on the FT-Transformer architecture against an XGBoost baseline. The final FT-Transformer model achieved stronger held-out test performance than XGBoost, with R2 of 0.975 and MAPE of 19.17%.
 
 ## Problem Statement
 
-Technology firms often experience rapid changes in valuation due to financial performance, market sentiment, volatility, and macro-level market movements. Traditional forecasting methods may struggle to capture complex nonlinear relationships across many firm-level and market-level indicators.
-
-This project aims to build a forecasting pipeline that can use structured financial and market data to predict next-quarter market capitalization, while avoiding common time-series issues such as data leakage.
+Market capitalization is a key measure of firm value, but technology firms can experience large valuation shifts due to earnings performance, growth expectations, volatility, and broader market risk. The objective of this project is to forecast next-quarter market capitalization from structured quarterly financial data while using a chronological evaluation setup to reduce data leakage.
 
 ## Dataset
 
-The final dataset was built from U.S.-listed technology firms using quarterly financial fundamentals and market-risk indicators.
+The final dataset is a firm-quarter panel built from approximately 325 U.S.-listed technology firms.
 
-| Item | Description |
-|---|---|
+| Item | Final project fact |
+|---|---:|
 | Company universe | Approximately 325 U.S.-listed technology firms |
 | Time period | 2010 Q1 to 2025 Q1 |
-| Final labeled samples | 14,091 firm-quarter samples |
-| Feature count | 209 engineered features |
-| Data type | Firm-level quarterly panel data |
+| Labeled samples | 14,091 firm-quarter samples |
+| Engineered features | 209 financial, market-risk, and lagged features |
+| Target | Next-quarter market capitalization |
 | Split strategy | Chronological train / validation / test split |
-
-The company universe was based on U.S.-listed technology coverage, including firms from VGT, NASDAQ-100 Technology Sector, and S&P 500 Information Technology coverage.
 
 ## Data Sources
 
-The project used:
+The project uses two main data sources:
 
-- Sharadar SF1 quarterly financial fundamentals
-- Cboe VIX data
-- Market-related indicators
-- Firm-level historical quarterly features
+- Sharadar SF1 quarterly fundamentals for firm-level accounting and market data.
+- Cboe VIX data for market-risk and volatility features.
 
-Raw data files are not included in this repository if they are restricted, licensed, or not suitable for public redistribution.
+Raw Sharadar data is not included in this public repository because it may be subject to licensing and redistribution restrictions.
 
 ## Feature Engineering
 
-The preprocessing pipeline included:
+The preprocessing pipeline constructs a model-ready quarterly panel with:
 
-- Missing value handling
-- Financial feature selection
-- Market-risk feature integration
-- Lag feature construction
-- Chronological data splitting
-- Train / validation / test preparation
-- Transformation configuration for model-ready features
+- cleaned and aligned quarterly firm observations
+- financial fundamentals and derived financial indicators
+- Cboe VIX market-risk features
+- lagged historical features
+- target variables for next-quarter market capitalization
+- transformation metadata for reproducible preprocessing
 
-The final model-ready dataset contained 209 engineered financial, market-risk, and lagged features.
+The final model-ready feature set contains 209 engineered features.
 
 ## Train / Validation / Test Split
 
-A chronological split was used to reduce the risk of data leakage.
+A chronological split was used so that validation and test periods occur after the training period. This is important for a forecasting task because random splits can leak future information into training.
 
-| Split | Period |
-|---|---|
-| Train | 2010 Q1 to 2022 Q4 |
-| Validation | 2023 Q1 to 2023 Q4 |
-| Test | 2024 Q1 to 2025 Q1 |
-
-This setup ensures that the model is evaluated on future periods not seen during training.
+The final thesis evaluation reports 14,091 labeled firm-quarter samples across the chronological train, validation, and test sets.
 
 ## Methodology
 
-The project compares a traditional machine learning baseline with a deep learning tabular model.
+Two model families were compared:
 
-### Baseline Model
+| Model | Role |
+|---|---|
+| XGBoost Regressor | Baseline model for structured tabular forecasting |
+| FT-Transformer | Main deep learning model for tabular financial forecasting |
 
-- XGBoost Regressor
-- Used as the main baseline for structured tabular forecasting
-
-### Deep Learning Model
-
-- FT-Transformer-style model implemented using PyTorch
-- Designed for tabular data with feature-tokenizer style representation
-- Trained and evaluated using chronological validation and test sets
+The FT-Transformer model was implemented in PyTorch and trained using engineered financial, market-risk, and lagged features. The Streamlit prototype uses a saved PyTorch model checkpoint for inference.
 
 ## Results
 
-| Model | MAPE | RMSE | R² |
-|---|---:|---:|---:|
-| XGBoost | 20.11% | 8.99 × 10¹⁰ USD | 0.945 |
-| FT-Transformer | 19.17% | 6.03 × 10¹⁰ USD | 0.975 |
+Final held-out test results:
 
-The FT-Transformer-style model achieved better performance than the XGBoost baseline across the main evaluation metrics.
+| Model | MAPE | R2 |
+|---|---:|---:|
+| XGBoost baseline | 20.11% | 0.945 |
+| FT-Transformer | 19.17% | 0.975 |
+
+The FT-Transformer improved MAPE by 0.94 percentage points and improved R2 by 0.030 compared with the XGBoost baseline.
 
 ## Streamlit Prototype
 
-A lightweight Streamlit application was developed to demonstrate the forecasting workflow using a saved PyTorch model.
+A lightweight Streamlit prototype was built to demonstrate model inference using a saved PyTorch model. The prototype loads the trained FT-Transformer checkpoint and model-ready serve data, lets a user select a ticker, and displays the predicted next-quarter market capitalization.
 
-The prototype supports the project demonstration by showing how the trained model can be connected to a simple user-facing application.
+The prototype is intended as a project demonstration, not as financial advice or a production trading system.
 
 ## Tech Stack
 
 - Python
 - pandas
 - NumPy
+- scikit-learn
 - PyTorch
 - XGBoost
 - Streamlit
-- CSV / parquet processing
 - Jupyter Notebook
+- yfinance
 
 ## Repository Structure
 
+Recommended portfolio structure:
+
 ```text
 FYP-FT-Transformer/
-├── notebooks/
-│   ├── 1_Data_Preprocessing.ipynb
-│   ├── 2_Model_Implementation.ipynb
-│   └── 3_Experiments.ipynb
-├── app/
-│   └── lightweight_application.py
-├── results/
-├── README.md
-├── requirements.txt
-└── .gitignore
+|-- README.md
+|-- requirements.txt
+|-- .gitignore
+|-- LICENSE
+|-- config/
+|   `-- config.example.json
+|-- docs/
+|   `-- APP_INFO.md
+|-- notebooks/
+|   |-- 1_Data_Preprocessing.ipynb
+|   |-- 2_Model_Implementation.ipynb
+|   `-- 3_Experiments.ipynb
+|-- app/
+|   `-- streamlit_app.py
+|-- models/
+|   `-- README.md
+|-- results/
+|   `-- final_metrics.csv
+`-- data/
+    `-- sample/
+        `-- README.md
+```
+
+Large private datasets should not be committed. If sample data is included, it should be small, anonymized where appropriate, and clearly marked as sample/demo data.
+
+## How to Run
+
+Create and activate a virtual environment:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+On Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Create a local runtime config from the example:
+
+```bash
+cp config/config.example.json config/config.json
+```
+
+On Windows PowerShell:
+
+```powershell
+Copy-Item config/config.example.json config/config.json
+```
+
+Then edit `config/config.json` so it points to your local private model-ready files and checkpoint. The default expected local paths are:
+
+```text
+data/private/sf1_326_quarterly_eng_hybrid_demo_CUT_WITH_VIX_LAG_2024_TRAIN.csv
+data/private/sf1_326_quarterly_eng_hybrid_demo_CUT_WITH_VIX_LAG_2024_SERVE.csv
+data/private/ticker_info_us_enriched.csv
+models/ftt_plus_best.pt
+```
+
+Run the Streamlit prototype:
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
+## Notes on Data Availability
+
+The full raw dataset is not distributed in this repository. The project depends on Sharadar SF1 data, which may require a valid data subscription or API access. Public users should recreate the dataset using their own data access or use a small sample dataset if one is provided.
+
+Do not commit API keys, raw licensed datasets, local cache files, or generated prediction exports.
+
+## Limitations
+
+- The model is trained on approximately 325 U.S.-listed technology firms, so results may not generalize to other sectors or markets.
+- The target is next-quarter market capitalization, which is affected by many external factors not fully captured by quarterly fundamentals or VIX features.
+- The Streamlit prototype is a demonstration interface and is not intended for investment decision-making.
+- Reproducing the full pipeline requires access to the same or equivalent financial data sources.
+- Model performance is measured on historical data and does not guarantee future forecasting accuracy.
+
+## What I Learned
+
+- How to build a chronological machine learning pipeline for financial forecasting.
+- How to engineer quarterly panel features from firm fundamentals and market-risk data.
+- How to compare a deep learning tabular model against a strong gradient boosting baseline.
+- How to evaluate forecasting models while reducing data leakage risk.
+- How to package a trained PyTorch model behind a lightweight Streamlit prototype.
+
+## Resume Summary
+
+Built an FT-Transformer-based market capitalization forecasting system for approximately 325 U.S.-listed technology firms using Sharadar SF1 quarterly fundamentals and Cboe VIX data from 2010 Q1 to 2025 Q1. Engineered 209 financial, market-risk, and lagged features across 14,091 labeled firm-quarter samples, evaluated models with a chronological train/validation/test split, and improved test performance over an XGBoost baseline from 20.11% to 19.17% MAPE and from 0.945 to 0.975 R2. Developed a Streamlit prototype backed by a saved PyTorch model for interactive forecasting demonstration.
